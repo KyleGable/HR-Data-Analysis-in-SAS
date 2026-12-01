@@ -1,0 +1,177 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in for the PROC IMPORT of turnover.xlsx: an 80-row sample of turnover.csv, inline */
+4          data Thesis;
+5            infile datalines;
+6            input Experience_in_Months Attrition_Status Gender :$1. Employee_Age Employee_Industry :$20. Employee_Profession :$24. Source_of_Hire :$24. Coach :$12. Head_Supervisor_Gender :$1. Wage_Color :$8. Way_to_Work :$8. Extraversion Agreeableness Conscientiousness Neuroticism Openness;
+7          datalines;
+88         ;
+89         run;
+NOTE: DATA WORK.THESIS
+
+NOTE: Processing inline DATALINES (80 lines)
+
+NOTE: The data set WORK.THESIS has 80 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+90
+91         /* Cleansing the data */
+92         data CleansedThesis;
+93             set Thesis;
+94             if Employee_Age = "30.40033257" then delete;
+95         run;
+NOTE: DATA WORK.CLEANSEDTHESIS
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      94:23
+
+NOTE: There were 80 observations read from the data set WORK.THESIS.
+NOTE: The data set WORK.CLEANSEDTHESIS has 80 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+96
+97         /* Converting Categorical variables to numbers */
+98         proc freq data=CleansedThesis;
+99         	table _ALL_;
+100        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+101
+102        proc freq data=CleansedThesis;
+103        	table Attrition_Status Gender Employee_Industry Employee_Profession Source_of_Hire Coach Head_Supervisor_Gender Wage_Color Way_to_Work;
+104        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+105
+106        data CategoricalThesis;
+107        	set CleansedThesis;
+108        	if Gender="f" then EmployeeFemale=1; else EmployeeFemale=0;
+109        	if Gender="m" then EmployeeMale=1; else EmployeeMale=0;
+110
+111        	if Employee_Industry="Agriculture" then Agriculture=1; else Agriculture=0;
+112        	if Employee_Industry="Banking" then Banking=1; else Banking=0;
+113        	if Employee_Industry="Building" then Building=1; else Building=0;
+114        	if Employee_Industry="Consulting" then ConsultingIndustry=1; else ConsultingIndustry=0;
+115        	if Employee_Industry="Etc" then EtcIndustry=1; else EtcIndustry=0;
+116        	if Employee_Industry="HoReCa" then HoReCaIndustry=1; else HoReCaIndustry=0;
+117        	if Employee_Industry="IT" then ITIndustry=1; else ITIndustry=0;
+118        	if Employee_Industry="Manufacturing" then Manufacturing=1; else Manufacturing=0;
+119        	if Employee_Industry="Mining" then Mining=1; else Mining=0;
+120        	if Employee_Industry="Pharma" then Pharma=1; else Pharma=0;
+121        	if Employee_Industry="PowerGeneration" then PowerGeneration=1; else PowerGeneration=0;
+122        	if Employee_Industry="RealEstate" then RealEstate=1; else RealEstate=0;
+123        	if Employee_Industry="Retail" then Retail=1; else Retail=0;
+124        	if Employee_Industry="State" then State=1; else State=0;
+125        	if Employee_Industry="Telecom" then Telecom=1; else Telecom=0;
+126        	if Employee_Industry="Transportation" then Transportation=1; else Transportation=0;
+127
+128        	if Employee_Profession="Accounting" then Accounting=1; else Accounting=0;
+129        	if Employee_Profession="BusinessDevelopment" then BusinessDevelopment=1; else BusinessDevelopment=0;
+130        	if Employee_Profession="Commercial" then Commercial=1; else Commercial=0;
+131        	if Employee_Profession="Consulting" then ConsultingProfession=1; else ConsultingProfession=0;
+132        	if Employee_Profession="Engineer" then Engineer=1; else Engineer=0;
+133        	if Employee_Profession="HoReCa" then HoReCaProfession=1; else HoReCaProfession=0;
+134        	if Employee_Profession="Etc" then EtcProfession=1; else EtcProfession=0;
+135        	if Employee_Profession="Finance" then Finance=1; else Finance=0;
+136        	if Employee_Profession="HR" then HR=1; else HR=0;
+137        	if Employee_Profession="IT" then ITProfession=1; else ITProfession=0;
+138        	if Employee_Profession="Law" then Law=1; else Law=0;
+139        	if Employee_Profession="Management" then Management=1; else Management=0;
+140        	if Employee_Profession="Marketing" then Marketing=1; else Marketing=0;
+141        	if Employee_Profession="PR" then PR=1; else PR=0;
+142        	if Employee_Profession="Sales" then Sales=1; else Sales=0;
+143        	if Employee_Profession="Teaching" then Teaching=1; else Teaching=0;
+144
+145        	if Source_of_Hire="Advertising" then Advertising=1; else Advertising=0;
+146        	if Source_of_Hire="EmployeeRecommendation" then EmployeeRecommendation=1; else EmployeeRecommendation=0;
+147        	if Source_of_Hire="FriendRecommendation" then FriendRecommendation=1; else FriendRecommendation=0;
+148        	if Source_of_Hire="FriendsWithEmployer" then FriendsWithEmployer=1; else FriendsWithEmployer=0;
+149        	if Source_of_Hire="JobSite" then JobSite=1; else JobSite=0;
+150        	if Source_of_Hire="JobSiteVacantPosition" then JobSiteVacantPosition=1; else JobSiteVacantPosition=0;
+151        	if Source_of_Hire="Recommendation" then Recommendation=1; else Recommendation=0;
+152        	if Source_of_Hire="RecruitingAgency" then RecruitingAgency=1; else RecruitingAgency=0;
+153
+154        	if Coach="no" then NoCoach=1; else NoCoach=0;
+155        	if Coach="yes" then YesCoach=1; else YesCoach=0;
+156        	if Coach="supervisor" then SupervisorCoach=1; else SupervisorCoach=0;
+157
+158        	if Head_Supervisor_Gender="f" then SupervisorFemale=1; else SupervisorFemale=0;
+159        	if Head_Supervisor_Gender="m" then SupervisorMale=1; else SupervisorMale=0;
+160
+161        	if Wage_Color="grey" then Greywage=1; else Greywage=0;
+162        	if Wage_Color="white" then WhiteWage=1; else WhiteWage=0;
+163
+164        	if Way_to_Work="bus" then BusToWork=1; else BusToWork=0;
+165        	if Way_to_Work="car" then CarToWork=1; else CarToWork=0;
+166        	if Way_to_Work="foot" then FootToWork=1; else FootToWork=0;
+167        run;
+NOTE: DATA WORK.CATEGORICALTHESIS
+
+
+NOTE: There were 80 observations read from the data set WORK.CLEANSEDTHESIS.
+NOTE: The data set WORK.CATEGORICALTHESIS has 80 observations and 68 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+168
+169        proc freq data=CategoricalThesis;
+170        	table Experience_in_Months Employee_Age Extraversion Agreeableness Conscientiousness Neuroticism Openness
+171        	Attrition_Status Gender Employee_Industry Employee_Profession Source_of_Hire Coach Head_Supervisor_Gender Wage_Color Way_to_Work
+172        	EmployeeFemale EmployeeMale Agriculture Banking Building ConsultingIndustry EtcIndustry HoReCaIndustry ITIndustry Manufacturing Mining Pharma PowerGeneration RealEstate Retail State Telecom Transportation Accounting BusinessDevelopment Commercial ConsultingProfession Engineer HoReCaProfession EtcProfession Finance HR ITProfession Law Management Marketing PR Sales Teaching Advertising EmployeeRecommendation FriendRecommendation FriendsWithEmployer JobSite JobSiteVacantPosition Recommendation RecruitingAgency NoCoach YesCoach SupervisorCoach SupervisorFemale SupervisorMale Greywage WhiteWage BusToWork CarToWork FootToWork;
+173        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+174
+175        /* Dropping Old Tables */
+176        data UpdatedCategoricalThesis;
+177            set CategoricalThesis;
+178            drop Gender Employee_Industry Employee_Profession Source_of_Hire Coach Head_Supervisor_Gender Wage_Color Way_to_Work;
+179        run;
+NOTE: DATA WORK.UPDATEDCATEGORICALTHESIS
+
+
+NOTE: There were 80 observations read from the data set WORK.CATEGORICALTHESIS.
+NOTE: The data set WORK.UPDATEDCATEGORICALTHESIS has 80 observations and 60 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+180
+181
+182
+183
+184
+185
+186
+187
+188        /* Discriminant Analysis setup*/
+189        proc surveyselect data=UpdatedCategoricalThesis samprate=0.7 method=srs out=UpdatedCategoricalThesisPart outall seed=12345;
+190        run;
+NOTE: PROC SURVEYSELECT data=WORK.UPDATEDCATEGORICALTHESIS
+
+191
+192        data UpdatedCategoricalThesisTrain UpdatedCategoricalThesisValid;
+193        	set UpdatedCategoricalThesisPart;
+194        	if selected=1 then output UpdatedCategoricalThesisTrain; else output UpdatedCategoricalThesisValid;
+195        run;
+NOTE: DATA WORK.UPDATEDCATEGORICALTHESISTRAIN WORK.UPDATEDCATEGORICALTHESISVALID
+
+NOTE: Multi-output DATA step splits stream into: UpdatedCategoricalThesisTrain UpdatedCategoricalThesisValid
+
+NOTE: There were 80 observations read from the data set WORK.UPDATEDCATEGORICALTHESISPART.
+NOTE: The data set WORK.UPDATEDCATEGORICALTHESISTRAIN has 56 observations and 61 variables.
+NOTE: The data set WORK.UPDATEDCATEGORICALTHESISVALID has 24 observations and 61 variables.
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+196
+197        /* Discriminant Analysis based on all the variables; 59 variables, 45 dummies */
+198        proc discrim data=UpdatedCategoricalThesisTrain testdata=UpdatedCategoricalThesisValid method=normal out=trainout testout=validout;
+199        	class Attrition_Status;
+200        	var Experience_in_Months Employee_Age Extraversion Agreeableness Conscientiousness Neuroticism Openness EmployeeFemale EmployeeMale Agriculture Banking Building ConsultingIndustry EtcIndustry HoReCaIndustry ITIndustry Manufacturing Mining Pharma PowerGeneration RealEstate Retail State Telecom Transportation Accounting BusinessDevelopment Commercial ConsultingProfession Engineer HoReCaProfession EtcProfession Finance HR ITProfession Law Management Marketing PR Sales Teaching Advertising EmployeeRecommendation FriendRecommendation FriendsWithEmployer JobSite JobSiteVacantPosition Recommendation RecruitingAgency NoCoach YesCoach SupervisorCoach SupervisorFemale SupervisorMale Greywage WhiteWage BusToWork CarToWork FootToWork;
+201        run;
+NOTE: PROC DISCRIM data=WORK.UPDATEDCATEGORICALTHESISTRAIN method=Normal pool=Yes
+
+202

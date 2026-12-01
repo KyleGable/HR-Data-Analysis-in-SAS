@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_hpsplit_gini_industry",
+  "source_file": "turnover.sas",
+  "source_blob_sha": "9cff195ea2c2183b76d7fe12f1c668f9cf051b8e",
+  "source_commit": "25f13af39618c25b843f1ea4a6ab2a782d26767d",
+  "notes": "First PROC HPSPLIT (Gini, with industry) from turnover.sas on an 80-row inline sample of turnover.csv replacing the xlsx PROC IMPORT."
+}

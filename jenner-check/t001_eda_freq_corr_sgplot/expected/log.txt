@@ -1,0 +1,118 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in for the PROC IMPORT of turnover.xlsx: an 80-row sample of turnover.csv, inline */
+4          data Thesis;
+5            infile datalines;
+6            input Experience_in_Months Attrition_Status Gender :$1. Employee_Age Employee_Industry :$20. Employee_Profession :$24. Source_of_Hire :$24. Coach :$12. Head_Supervisor_Gender :$1. Wage_Color :$8. Way_to_Work :$8. Extraversion Agreeableness Conscientiousness Neuroticism Openness;
+7          datalines;
+88         ;
+89         run;
+NOTE: DATA WORK.THESIS
+
+NOTE: Processing inline DATALINES (80 lines)
+
+NOTE: The data set WORK.THESIS has 80 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+90
+91         proc freq data=Thesis;
+92         	table _ALL_;
+93         	run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+94
+95         /* Cleansing the data */
+96         data CleansedThesis;
+97             set Thesis;
+98             if Employee_Age = "30.40033257" then delete;
+99         run;
+NOTE: DATA WORK.CLEANSEDTHESIS
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      98:23
+
+NOTE: There were 80 observations read from the data set WORK.THESIS.
+NOTE: The data set WORK.CLEANSEDTHESIS has 80 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+100
+101        /* Examining cleansed variable */
+102        proc freq data=CleansedThesis;
+103        	table Employee_Age;
+104        	run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+105
+106
+107
+108
+109
+110
+111        /* EDA here to assure there’s no multicollinearity BS */
+112        proc corr data=CleansedThesis plots=matrix(histogram) plots(maxpoints=30000);
+113        	var Employee_Age Experience_in_Months Extraversion Agreeableness Conscientiousness;
+114        run;
+NOTE: PROC CORR data=WORK.CLEANSEDTHESIS
+
+NOTE: ODS plot written: ./ods_output/corr_matrixplot.svg
+115
+116        proc corr data=CleansedThesis plots=matrix(histogram) plots(maxpoints=30000);
+117        	var Extraversion Agreeableness Conscientiousness Neuroticism Openness;
+118        run;
+NOTE: PROC CORR data=WORK.CLEANSEDTHESIS
+
+NOTE: ODS plot written: ./ods_output/corr_matrixplot1.svg
+119
+120        proc corr data=CleansedThesis plots=matrix(histogram) plots(maxpoints=30000);
+121        	var Employee_Age Experience_in_Months Neuroticism Openness;
+122        run;
+NOTE: PROC CORR data=WORK.CLEANSEDTHESIS
+
+NOTE: ODS plot written: ./ods_output/corr_matrixplot2.svg
+123
+124        proc sgplot data=CleansedThesis;
+125        	vbar Attrition_Status/stat=pct;
+126        	yaxis values=(0 to 1 by 0.05) label="Percent";
+127        	title "Percentage of Employee Attrition";
+128        run;
+NOTE: PROC SGPLOT data=WORK.CLEANSEDTHESIS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+129
+130        proc sgplot data=CleansedThesis;
+131        	vbox Experience_in_Months/category=Attrition_Status;
+132        	title "Attrition to Experience in Months";
+133        run;
+NOTE: PROC SGPLOT data=WORK.CLEANSEDTHESIS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+134
+135        proc means data=CleansedThesis n mean median std min max maxdec=2;
+136        	var Experience_in_Months;
+137        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+138
+139        proc sgplot data=CleansedThesis;
+140        	histogram Experience_in_Months/group=Attrition_Status;
+141        run;
+NOTE: PROC SGPLOT data=WORK.CLEANSEDTHESIS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+142
+143        proc sgplot data=CleansedThesis;
+144        reg x=Employee_Age y=Experience_in_Months;
+145        title "Scatterplot of Employee Age by Experience in Months";
+146        xaxis label ="Employee Age";
+147        yaxis label ="Experience in Months";
+148        run;
+NOTE: PROC SGPLOT data=WORK.CLEANSEDTHESIS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot3.svg
+149
+150
+151
+152

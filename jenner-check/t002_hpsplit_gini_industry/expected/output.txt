@@ -1,0 +1,76 @@
+                                                   The Jenner System               08:59 Tuesday, December 1, 2026     1
+
+
+                                                 The HPSPLIT Procedure
+
+Performance Information
+
+Execution Mode                  Single-Machine
+Number of Threads               2
+
+Data Access Information
+
+Data                    Engine  Role    Path
+WORK.CLEANSEDTHESIS     PARQUET Input   On Client
+
+Model Information
+Response Variable         ATTRITION_STATUS
+Event Level               1
+Split Criterion           Gini
+Pruning Method            Cost-Complexity
+Number of Observations    59
+Subtree Evaluation Criterion      Cost-Complexity
+Number of Branches                2
+Maximum Tree Depth Requested      10
+Maximum Tree Depth Achieved       7
+Tree Depth                        0
+Number of Leaves Before Pruning   14
+Number of Leaves After Pruning    1
+
+Number of Observations Read               80
+Number of Observations Used               80
+Number of Training Observations Used      59
+Number of Validation Observations Used    21
+
+Predictors
+    1. EXPERIENCE_IN_MONTHS
+    2. GENDER
+    3. EMPLOYEE_AGE
+    4. EMPLOYEE_INDUSTRY
+    5. EMPLOYEE_PROFESSION
+    6. SOURCE_OF_HIRE
+    7. COACH
+    8. HEAD_SUPERVISOR_GENDER
+    9. WAGE_COLOR
+   10. WAY_TO_WORK
+   11. EXTRAVERSION
+   12. AGREEABLENESS
+   13. CONSCIENTIOUSNESS
+   14. NEUROTICISM
+   15. OPENNESS
+
+Number of Leaves          1
+Final Tree Depth          0
+
+Fit Statistics for Selected Tree
+
+              N Leaves     ASE  Mis-class  Sensitivity  Specificity  Entropy    Gini      RSS     AUC
+  Training           1  0.2499     0.4915       1.0000       0.0000   0.9998  0.4999  29.4915  0.5000
+  Validation         1  0.2472     0.3333       1.0000       0.0000   0.9183  0.4444  10.3844  0.5000
+
+Node Table
+  Node  Depth  Parent  Leaf        N  Predicted      Path
+     0      0       .     1       59  1              
+
+Confusion Matrices
+                 Actual                0          1   Error Rate
+Training         0                     0         29       1.0000
+                 1                     0         30       0.0000
+Validation       0                     0          7       1.0000
+                 1                     0         14       0.0000
+
+ROC / AUC by Class
+Class                               AUC
+0                              0.500000
+1                              0.500000
+

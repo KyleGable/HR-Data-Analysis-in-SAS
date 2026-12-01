@@ -1,0 +1,51 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in for the PROC IMPORT of turnover.xlsx: an 80-row sample of turnover.csv, inline */
+4          data Thesis;
+5            infile datalines;
+6            input Experience_in_Months Attrition_Status Gender :$1. Employee_Age Employee_Industry :$20. Employee_Profession :$24. Source_of_Hire :$24. Coach :$12. Head_Supervisor_Gender :$1. Wage_Color :$8. Way_to_Work :$8. Extraversion Agreeableness Conscientiousness Neuroticism Openness;
+7          datalines;
+88         ;
+89         run;
+NOTE: DATA WORK.THESIS
+
+NOTE: Processing inline DATALINES (80 lines)
+
+NOTE: The data set WORK.THESIS has 80 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+90
+91         /* Cleansing the data */
+92         data CleansedThesis;
+93             set Thesis;
+94             if Employee_Age = "30.40033257" then delete;
+95         run;
+NOTE: DATA WORK.CLEANSEDTHESIS
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      94:23
+
+NOTE: There were 80 observations read from the data set WORK.THESIS.
+NOTE: The data set WORK.CLEANSEDTHESIS has 80 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+96
+97         proc hpsplit data=CleansedThesis nodes=detail;
+98         	class Attrition_Status Gender Employee_Industry Employee_Profession Source_of_Hire Coach Head_Supervisor_Gender Wage_Color Way_to_Work;
+99         	model Attrition_Status(event="1")=Experience_in_Months Gender Employee_Age Employee_Industry Employee_Profession Source_of_Hire Coach Head_Supervisor_Gender Wage_Color Way_to_Work Extraversion Agreeableness Conscientiousness Neuroticism Openness;
+100        	grow Gini;
+101        	prune cc;
+102        	partition fraction(validate=0.3 seed=12345);
+103        run;
+NOTE: PROC HPSPLIT data=WORK.CLEANSEDTHESIS
+
+NOTE: PROC HPSPLIT: tree of 1 nodes (1 leaves) written to ods_output/HPSplitTree.tree.json
+NOTE: ODS plot written: ./ods_output/HPSplitROCPlot.svg
+NOTE: ODS plot written: ./ods_output/HPSplitTreePlot.svg
+NOTE: ODS plot written: ./ods_output/HPSplitZoomedTree.svg
+NOTE: ODS plot written: ./ods_output/PruningPlot.svg
+NOTE: PROC HPSPLIT completed.
+104

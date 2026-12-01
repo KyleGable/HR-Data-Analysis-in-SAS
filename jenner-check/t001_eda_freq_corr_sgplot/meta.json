@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_eda_freq_corr_sgplot",
+  "source_file": "turnover.sas",
+  "source_blob_sha": "9cff195ea2c2183b76d7fe12f1c668f9cf051b8e",
+  "source_commit": "25f13af39618c25b843f1ea4a6ab2a782d26767d",
+  "notes": "Exploratory section of turnover.sas (PROC FREQ, cleansing step, PROC CORR, PROC SGPLOT, PROC MEANS) on an 80-row inline sample of turnover.csv replacing the xlsx PROC IMPORT."
+}

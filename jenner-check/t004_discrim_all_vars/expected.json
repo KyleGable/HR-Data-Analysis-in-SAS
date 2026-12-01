@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-01T08:59:49.302049Z",
+  "_captured_run_id": "r_d8b372b3893d40d1922d5f9b8e75d8e0",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.THESIS has 80 observations and 16 variables.",
+    "NOTE: The data set WORK.CLEANSEDTHESIS has 80 observations and 16 variables.",
+    "NOTE: The data set WORK.CATEGORICALTHESIS has 80 observations and 68 variables.",
+    "NOTE: The data set WORK.UPDATEDCATEGORICALTHESIS has 80 observations and 60 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
